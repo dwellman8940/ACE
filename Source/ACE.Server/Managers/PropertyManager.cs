@@ -673,7 +673,9 @@ namespace ACE.Server.Managers
                 ("xp_modifier", new Property<double>(1.0, "scales the amount of xp received by players")),
                 ("salvage_modifier", new Property<double>(1.0, "scales the amount of salvage recieved by players when using an Ust. Minimum value is 0, and minimum amount of salvage returned is 1.")),
                 ("spell_duration_modifier", new Property<double>(1.0, "scales the duration of buffs cast by players, affects the same buffs as the Archmage's Endurance augmentation. Minimum value is 0, minimum duration for buffs is 1 second.")),
-                ("item_mana_usage_mod", new Property<double>(1.0, "scales the amount of mana items consume."))
+                ("item_mana_usage_mod", new Property<double>(1.0, "scales the amount of mana items consume.")),
+                ("dirty_fighting_percent_bleed", new Property<double>(0.0, "If greater than 0, then dirty fighting bleeds a percent of the monster's remaining health up to a max determined by dirty_fighting_percent_bleed_max. This is doubled if the dirty fighting skill is specialized.")),
+                ("dirty_fighting_percent_bleed_max", new Property<double>(0.0, "If dirty_fighting_percent_bleed is greater than 0, then this is the max damage from health percent that can be done per bleed tick."))
                 );
 
         public static readonly ReadOnlyDictionary<string, Property<string>> DefaultStringProperties =

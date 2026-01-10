@@ -1393,6 +1393,23 @@ namespace ACE.Server.WorldObjects.Managers
                 var dotResistRatingMod = Creature.GetNegativeRatingMod(creature.GetDotResistanceRating());  // should this be here, or somewhere else?
                                                                                                             // should this affect NetherDotDamageRating?
 
+                if (enchantment.SpellId == (int)SpellId.DF_Trained_Bleed || enchantment.SpellId == (int)SpellId.DF_Specialized_Bleed)
+                {
+                    var dirtyFightingPercentBleed  = PropertyManager.GetDouble("dirty_fighting_percent_bleed").Item;
+                    if (dirtyFightingPercentBleed > 0.0)
+                    {
+                        var rawDirtyFightingBonusDamage = creature.Health.Current * dirtyFightingPercentBleed;
+                        if (enchantment.SpellId == (int)SpellId.DF_Specialized_Bleed)
+                        {
+                            rawDirtyFightingBonusDamage *= 2;
+                        }
+                        var dirtyFightingPercentBleedMax = PropertyManager.GetDouble("dirty_fighting_percent_bleed_max").Item;
+                        var dirtyFightingDamageAmount = Math.Clamp(rawDirtyFightingBonusDamage, 0.0, dirtyFightingPercentBleedMax);
+
+                        tickAmount += (float)dirtyFightingDamageAmount;
+                    }
+                }
+
                 //Console.WriteLine("DR: " + Creature.ModToRating(damageRatingMod));
                 //Console.WriteLine("DRR: " + Creature.NegativeModToRating(damageResistRatingMod));
                 //Console.WriteLine("NRR: " + Creature.NegativeModToRating(netherResistRatingMod));
