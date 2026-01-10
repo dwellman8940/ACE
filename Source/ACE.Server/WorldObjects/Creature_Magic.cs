@@ -1,11 +1,12 @@
-using System;
-using System.Linq;
-
 using ACE.Common;
 using ACE.Entity.Enum;
+using ACE.Entity.Enum.Properties;
 using ACE.Server.Entity;
+using ACE.Server.Managers;
 using ACE.Server.Network.GameEvent.Events;
 using ACE.Server.Network.GameMessages.Messages;
+using System;
+using System.Linq;
 
 namespace ACE.Server.WorldObjects
 {
@@ -18,7 +19,17 @@ namespace ACE.Server.WorldObjects
             // for casting spells built into a casting implement, use the ItemManaCost
             var castItem = caster.GetEquippedWand();
             if (castItem != null && (castItem.SpellDID ?? 0) == spell.Id)
-                baseCost = (uint)(castItem.ItemManaCost ?? 0);
+            {
+                var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
+                if (itemManaUsageMod <= 0.0)
+                {
+                    baseCost = 0;
+                }
+                else
+                {
+                    baseCost = (uint)((castItem.ItemManaCost ?? 0) * itemManaUsageMod);
+                }
+            }
 
             if ((spell.School == MagicSchool.ItemEnchantment) && (spell.MetaSpellType == SpellType.Enchantment) &&
                 (spell.Category >= SpellCategory.ArmorValueRaising) && (spell.Category <= SpellCategory.AcidicResistanceLowering) && target is Player targetPlayer)

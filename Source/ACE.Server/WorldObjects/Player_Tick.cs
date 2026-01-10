@@ -626,7 +626,7 @@ namespace ACE.Server.WorldObjects
             if (!EquippedObjectsLoaded) return;
 
             var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
-            if (itemManaUsageMod <= 0.0f)
+            if (itemManaUsageMod <= 0.0)
             {
                 return;
             }

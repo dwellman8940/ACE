@@ -115,6 +115,8 @@ namespace ACE.Server.Network.Structure
             if (wo.Damage != null && !(wo is Clothing) || wo is MeleeWeapon || wo is Missile || wo is MissileLauncher || wo is Ammunition || wo is Caster)
                 BuildWeapon(wo);
 
+            AdjustManaUsage(wo);
+
             // TODO: Resolve this issue a better way?
             // Because of the way ACE handles default base values in recipe system (or rather the lack thereof)
             // we need to check the following weapon properties to see if they're below expected minimum and adjust accordingly
@@ -483,6 +485,32 @@ namespace ACE.Server.Network.Structure
                 SpellBook.Add((uint)spellId);
         }
 
+        private void AdjustManaUsage(WorldObject wo)
+        {
+            if (wo == null) return;
+
+
+            if (wo is Clothing || wo.IsShield || wo.GemCount > 0 || wo is MeleeWeapon || wo is Missile || wo is MissileLauncher || wo is Ammunition || wo is Caster)
+            {
+                var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
+                if (itemManaUsageMod <= 0.0)
+                {
+                    // Remove any mention of mana usage on the item if mana usage is disabled
+
+                    PropertiesFloat.Remove(PropertyFloat.ManaRate);
+                    PropertiesInt.Remove(PropertyInt.ItemCurMana);
+                    PropertiesInt.Remove(PropertyInt.ItemMaxMana);
+                    PropertiesInt.Remove(PropertyInt.ItemManaCost);
+                }
+                else
+                {
+                    PropertiesFloat[PropertyFloat.ManaRate] *= itemManaUsageMod;
+                }
+            }
+
+        }
+
+
         private void AddEnchantments(WorldObject wo)
         {
             if (wo == null) return;
@@ -493,16 +521,6 @@ namespace ACE.Server.Network.Structure
             foreach (var enchantment in woEnchantments)
                 SpellBook.Add((uint)enchantment.SpellId | EnchantmentMask);
 
-            var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
-            if (itemManaUsageMod <= 0.0f)
-            {
-                // Remove any mention of mana usage on the item if mana usage is disabled
-
-                PropertiesFloat.Remove(PropertyFloat.ManaRate);
-                PropertiesInt.Remove(PropertyInt.ItemCurMana);
-                PropertiesInt.Remove(PropertyInt.ItemMaxMana);
-                PropertiesInt.Remove(PropertyInt.ItemManaCost);
-            }
 
             // show auras from wielder, if applicable
 

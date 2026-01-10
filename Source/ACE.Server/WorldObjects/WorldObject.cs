@@ -620,13 +620,18 @@ namespace ACE.Server.WorldObjects
 
         public void QueryItemMana(Session examiner)
         {
+
             float manaPercentage = 1f;
             uint success = 0;
 
-            if (ItemCurMana != null && ItemMaxMana != null)
+            var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
+            if (itemManaUsageMod > 0.0)
             {
-                manaPercentage = (float)ItemCurMana / (float)ItemMaxMana;
-                success = 1;
+                if (ItemCurMana != null && ItemMaxMana != null)
+                {
+                    manaPercentage = (float)ItemCurMana / (float)ItemMaxMana;
+                    success = 1;
+                }
             }
 
             if (success == 0) // according to retail PCAPs, if success = 0, mana = 0.

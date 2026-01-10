@@ -310,8 +310,10 @@ namespace ACE.Server.WorldObjects
 
             TryShuffleStance(wieldedLocation);
 
+            var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
+
             // handle item spells
-            if (item.ItemCurMana > 0)
+            if (itemManaUsageMod <= 0.0 || item.ItemCurMana > 0)
                 TryActivateSpells(item);
 
             // handle equipment sets
@@ -333,12 +335,15 @@ namespace ACE.Server.WorldObjects
 
                 return false;
             }
-
-            // handle special case
-            if (item.ItemCurMana == 1)
+            var itemManaUsageMod = PropertyManager.GetDouble("item_mana_usage_mod").Item;
+            if (itemManaUsageMod > 0.0)
             {
-                item.ItemCurMana = 0;
-                return false;
+                // handle special case
+                if (item.ItemCurMana == 1)
+                {
+                    item.ItemCurMana = 0;
+                    return false;
+                }
             }
 
             var isAffecting = true;     // ??
@@ -360,7 +365,8 @@ namespace ACE.Server.WorldObjects
             if (isAffecting)
             {
                 item.OnSpellsActivated();
-                item.ItemCurMana--;
+                if (itemManaUsageMod > 0.0)
+                    item.ItemCurMana--;
             }
 
             return true;
