@@ -131,7 +131,10 @@ namespace ACE.Server.Factories
             switch (treasureItemType)
             {
                 case TreasureItemType.Pyreal:
-
+                    if (PropertyManager.GetBool("suppress_pyreal_loot").Item)
+                    {
+                        return null;
+                    }
                     treasureRoll.Wcid = WeenieClassName.coinstack;
                     break;
 
