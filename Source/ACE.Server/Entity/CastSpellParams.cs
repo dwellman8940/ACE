@@ -13,7 +13,7 @@ namespace ACE.Server.Entity
         public WorldObject Target { get; set; }
         public Player.CastingPreCheckStatus Status { get; set; }
 
-        public bool HasWindupGestures => !Spell.Flags.HasFlag(SpellFlags.FastCast) && CasterItem == null && Spell.Formula.HasWindupGestures;
+        public bool HasWindupGestures => !Spell.IsFastCast && CasterItem == null && Spell.Formula.HasWindupGestures;
 
         public CastSpellParams(Spell spell, WorldObject casterItem, uint magicSkill, uint manaUsed, WorldObject target, Player.CastingPreCheckStatus status)
         {

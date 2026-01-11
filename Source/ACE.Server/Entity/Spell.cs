@@ -1,16 +1,15 @@
-using System;
-using System.Collections.Generic;
-
-using log4net;
-
 using ACE.Common;
+using ACE.Database;
 using ACE.DatLoader;
 using ACE.DatLoader.Entity;
 using ACE.DatLoader.FileTypes;
-using ACE.Database;
 using ACE.Entity.Enum;
 using ACE.Entity.Enum.Properties;
+using ACE.Server.Managers;
 using ACE.Server.WorldObjects;
+using log4net;
+using System;
+using System.Collections.Generic;
 
 namespace ACE.Server.Entity
 {
@@ -132,6 +131,26 @@ namespace ACE.Server.Entity
         public bool IsTracking => !Flags.HasFlag(SpellFlags.NonTrackingProjectile);
 
         public bool IsFellowshipSpell => Flags.HasFlag(SpellFlags.FellowshipSpell);
+
+        public bool IsFastCast
+        {
+            get
+            {
+                if (Flags.HasFlag(SpellFlags.FastCast))
+                {
+                    return true;
+                }
+                if (PropertyManager.GetBool("fast_cast_all_beneficial_buffs").Item)
+                {
+                    if (IsBeneficial && MetaSpellType == SpellType.Enchantment && School != MagicSchool.ItemEnchantment)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+        }
 
         public List<uint> TryBurnComponents(Player player)
         {

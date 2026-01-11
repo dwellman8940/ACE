@@ -604,7 +604,7 @@ namespace ACE.Server.WorldObjects
 
         public void DoWindupGestures(Spell spell, bool isWeaponSpell, ActionChain castChain)
         {
-            if (spell.Flags.HasFlag(SpellFlags.FastCast) || isWeaponSpell)
+            if (spell.IsFastCast || isWeaponSpell)
                 return;
 
             if (FastTick)

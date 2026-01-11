@@ -612,7 +612,8 @@ namespace ACE.Server.Managers
                 ("world_closed", new Property<bool>(false, "enable this to startup world as a closed to players world")),
                 ("fellowship_rewards_ignore_distance", new Property<bool>(false, "if true, fellowship rewards (xp, loot, luminance) are shared regardless of distance or dungeons")),
                 ("never_drop_wielded", new Property<bool>(false, "if true, then wielded items are never dropped on death, otherwise use retail default of over level 35")),
-                ("suppress_pyreal_loot", new Property<bool>(false, "if true, then pyreal won't drop in loot to reduce clutter"))
+                ("suppress_pyreal_loot", new Property<bool>(false, "if true, then pyreal won't drop in loot to reduce clutter")),
+                ("fast_cast_all_beneficial_buffs", new Property<bool>(false, "if true, then fast cast all beneficial buffs except item enchant, not just self buffs"))
                 );
 
         public static readonly ReadOnlyDictionary<string, Property<long>> DefaultLongProperties =

@@ -1,10 +1,11 @@
+using ACE.DatLoader;
+using ACE.DatLoader.FileTypes;
+using ACE.Entity.Enum;
+using ACE.Server.Managers;
+using ACE.Server.WorldObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using ACE.Entity.Enum;
-using ACE.DatLoader;
-using ACE.DatLoader.FileTypes;
-using ACE.Server.WorldObjects;
 
 namespace ACE.Server.Entity
 {
@@ -331,7 +332,7 @@ namespace ACE.Server.Entity
             var castTime = motionTable.GetAnimationLength(MotionStance.Magic, castMotion) / speed;
 
             // FastCast = no windup motion
-            if (Spell.Flags.HasFlag(SpellFlags.FastCast) || weaponCastGesture != null)
+            if (Spell.IsFastCast || weaponCastGesture != null)
                 return castTime;
 
             return windupTime + castTime;
