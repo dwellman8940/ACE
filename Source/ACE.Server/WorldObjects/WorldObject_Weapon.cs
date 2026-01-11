@@ -1,11 +1,11 @@
-using System;
-
 using ACE.Common;
 using ACE.Entity.Enum;
 using ACE.Entity.Enum.Properties;
 using ACE.Server.Entity;
+using ACE.Server.Managers;
 using ACE.Server.Network.GameMessages.Messages;
 using ACE.Server.WorldObjects.Entity;
+using System;
 
 namespace ACE.Server.WorldObjects
 {
@@ -57,7 +57,8 @@ namespace ACE.Server.WorldObjects
                 if (!IsCleaving)
                     return 0;
 
-                return GetProperty(PropertyInt.Cleaving).Value - 1;
+                var twoHandedCleaveTargetOverride = PropertyManager.GetLong("two_handed_cleave_target_override").Item;
+                return twoHandedCleaveTargetOverride > 0 ? (int)twoHandedCleaveTargetOverride : GetProperty(PropertyInt.Cleaving).Value - 1;
             }
         }
 
