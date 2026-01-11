@@ -610,7 +610,8 @@ namespace ACE.Server.Managers
                 ("version_info_enabled", new Property<bool>(false, "toggles the /aceversion player command")),
                 ("vendor_shop_uses_generator", new Property<bool>(false, "enables or disables vendors using generator system in addition to createlist to create artificial scarcity")),
                 ("world_closed", new Property<bool>(false, "enable this to startup world as a closed to players world")),
-                ("fellowship_rewards_ignore_distance", new Property<bool>(false, "if true, fellowship rewards (xp, loot, luminance) are shared regardless of distance or dungeons"))
+                ("fellowship_rewards_ignore_distance", new Property<bool>(false, "if true, fellowship rewards (xp, loot, luminance) are shared regardless of distance or dungeons")),
+                ("never_drop_wielded", new Property<bool>(false, "if true, then wielded items are never dropped on death, otherwise use retail default of over level 35"))
                 );
 
         public static readonly ReadOnlyDictionary<string, Property<long>> DefaultLongProperties =

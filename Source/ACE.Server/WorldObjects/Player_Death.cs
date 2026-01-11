@@ -487,6 +487,10 @@ namespace ACE.Server.WorldObjects
 
             var level = Level ?? 1;
             var canDropWielded = level >= 35;
+            if (PropertyManager.GetBool("never_drop_wielded").Item)
+            {
+                canDropWielded = false;
+            }
 
             // get all items in inventory
             var inventory = GetAllPossessions();
