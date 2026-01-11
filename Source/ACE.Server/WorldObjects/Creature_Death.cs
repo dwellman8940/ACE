@@ -753,18 +753,18 @@ namespace ACE.Server.WorldObjects
         /// </summary>
         public static HashSet<ushort> NoDeathXP_Landblocks = new HashSet<ushort>()
         {
-            0x00B0,     // Colosseum Arena One
-            0x00B1,     // Colosseum Arena Two
-            0x00B2,     // Colosseum Arena Three
-            0x00B3,     // Colosseum Arena Four
-            0x00B4,     // Colosseum Arena Five
-            0x5960,     // Gauntlet Arena One (Celestial Hand)
-            0x5961,     // Gauntlet Arena Two (Celestial Hand)
-            0x5962,     // Gauntlet Arena One (Eldritch Web)
-            0x5963,     // Gauntlet Arena Two (Eldritch Web)
-            0x5964,     // Gauntlet Arena One (Radiant Blood)
-            0x5965,     // Gauntlet Arena Two (Radiant Blood)
-            0x596B,     // Gauntlet Staging Area (All Societies)
+            //0x00B0,     // Colosseum Arena One
+            //0x00B1,     // Colosseum Arena Two
+            //0x00B2,     // Colosseum Arena Three
+            //0x00B3,     // Colosseum Arena Four
+            //0x00B4,     // Colosseum Arena Five
+            //0x5960,     // Gauntlet Arena One (Celestial Hand)
+            //0x5961,     // Gauntlet Arena Two (Celestial Hand)
+            //0x5962,     // Gauntlet Arena One (Eldritch Web)
+            //0x5963,     // Gauntlet Arena Two (Eldritch Web)
+            //0x5964,     // Gauntlet Arena One (Radiant Blood)
+            //0x5965,     // Gauntlet Arena Two (Radiant Blood)
+            //0x596B,     // Gauntlet Staging Area (All Societies)
         };
     }
 }
