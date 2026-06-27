@@ -4,17 +4,17 @@ namespace ACE.Server
     public static partial class ServerBuildInfo 
     { 
         public static string Branch = "master"; 
-        public static string Commit = "7400362b018b00e6ee645efd1291835ecda3f94b"; 
+        public static string Commit = "565535623dfc032a0e6605ce3ac041bcf7e36c61"; 
  
-        public static string Version = "1.74"; 
-        public static string Build   = "4732"; 
+        public static string Version = "1.77"; 
+        public static string Build   = "4778"; 
  
-        public static int BuildYear   = 2025; 
-        public static int BuildMonth  = 12; 
-        public static int BuildDay    = 23; 
-        public static int BuildHour   = 21; 
-        public static int BuildMinute = 25; 
-        public static int BuildSecond = 30; 
+        public static int BuildYear   = 2026; 
+        public static int BuildMonth  = 06; 
+        public static int BuildDay    = 20; 
+        public static int BuildHour   = 19; 
+        public static int BuildMinute = 04; 
+        public static int BuildSecond = 11; 
     } 
 } 
  
